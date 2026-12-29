@@ -2,11 +2,18 @@
 
 [Install or update](README.md#install-or-update) · [Controls](README.md#controls) · [Disable or uninstall](README.md#disable-re-enable-or-uninstall)
 
+## Installation help
+
+- **USB transfer** — Choose MTP on the 8020. Use File Explorer on Windows or an MTP app on macOS. Copy the RPM to Downloads in internal storage. See the [8020 USB guide](https://downloads.commodore.net/documentation/CC8020/callback-user-guide.pdf#page=79).
+- **Finding the file** — Open the default Files app and select the folder you copied the RPM into. You can also use **Settings → System → Storage → User data**, press the right select key (**Options**) and choose **File manager**.
+- **Installation blocked** — This unsigned community RPM runs installation scripts. The settings app runs outside Sailjail. Only install it if you trust the source. If needed, open **Settings → System → Untrusted software** and enable **Allow untrusted software** temporarily. Turn it off after installation.
+- **Original layout still active** — Open **8020 Home** in the app list and tap **Enable 8020 Home**.
+
 ## Compatibility and testing
 
 Version 1.2.0 targets the ARM64 Callback 8020 (f671) on Sailfish OS 5.3.0.27 with the launcher files from `feature-commodore-1.1.69-1.59.2.jolla`. The RPM checks the device dependency and hashes both stock launcher files. Avoid forcing installation when these checks fail.
 
-The RPM passed a dry run and a command-line upgrade from 1.1.0 on one 8020. The installed layout matched the device preview used to test touch scrolling, drag reordering and a stationary status bar. The upgrade preserved the saved order and preferences. Installation through Transfers and testing on a second device remain unverified.
+The RPM passed a dry run and a command-line upgrade from 1.1.0 on one 8020. The installed layout matched the device preview used to test touch scrolling, drag reordering and a stationary status bar. The upgrade preserved the saved order and preferences. The test device has the Files app. The [Callback user guide](https://downloads.commodore.net/documentation/CC8020/callback-user-guide.pdf#page=94) also describes how to open File manager from Storage. A fresh installation through Files and testing on a second device remain unverified.
 
 The list keeps the first five entries in the original Home settings. It reads the existing sixth slot and stores additional paths in a separate local preference. During a drag the list previews the move. Releasing the row saves the new order. The keypad commands save each move immediately. No display timeout, charging, blanking or suspend settings are modified.
 

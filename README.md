@@ -2,19 +2,17 @@
 
 A scrollable shortcut list for the **Commodore Callback 8020**. Keep your favorite apps within reach, give them shorter names on Home and move them with a finger or the keypad.
 
-**[Download 8020 Home 1.2.0 for your phone](https://github.com/turbolarry/8020_home/releases/download/v1.2.0/callback-home-1.2.0-1.aarch64.rpm)** · [Release notes and checksum](https://github.com/turbolarry/8020_home/releases/tag/v1.2.0)
+**[Download 8020 Home 1.2.0 (RPM)](https://github.com/turbolarry/8020_home/releases/download/v1.2.0/callback-home-1.2.0-1.aarch64.rpm)** · [Release notes and checksum](https://github.com/turbolarry/8020_home/releases/tag/v1.2.0)
 
 Tested on **Sailfish OS 5.3.0.27**. The installer checks the phone model and launcher files. You only need the RPM for normal installation.
 
 ## Install or update
 
-1. Open the **[RPM download](https://github.com/turbolarry/8020_home/releases/download/v1.2.0/callback-home-1.2.0-1.aarch64.rpm)** in your phone’s browser.
-2. Go to **Settings → Transfers**, tap **callback-home-1.2.0-1.aarch64.rpm** and choose **Install**.
-3. Return to Home. Select **Config → Add app** to add a shortcut.
+1. Download the RPM on your computer.
+2. Transfer it to **Downloads** on your 8020 using USB file transfer (MTP).
+3. On your phone, open **Files → Downloads**, select the RPM and tap **Install**.
 
-If you still see the original layout, open **8020 Home** in the app list, tap **Enable 8020 Home** and return to Home. If you previously switched back to the original layout, updating preserves that choice.
-
-> This unsigned community RPM runs installation scripts. The settings app runs outside Sailjail. Only install it if you trust the source. If Sailfish blocks installation, temporarily enable **Settings → Untrusted software → Allow untrusted software**, retry step 2 and turn it off afterwards. [Sailfish installation help](https://docs.sailfishos.org/Support/Help_Articles/System_Monitor/)
+If blocked, temporarily enable **Allow untrusted software** in Settings. Turn it off again after installation. [Installation help](MAINTENANCE.md#installation-help)
 
 ## What’s new in 1.2.0
 
