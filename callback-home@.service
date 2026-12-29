@@ -1,0 +1,7 @@
+[Unit]
+Description=8020 Home shortcut setup (%i)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/callback-home %i
+TimeoutStartSec=40

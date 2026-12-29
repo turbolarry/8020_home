@@ -1,0 +1,131 @@
+{
+  "name": "callback-home",
+  "arch": "arm64",
+  "platform": "linux",
+  "version": "1.1.1",
+  "release": "1",
+  "section": "User Interface",
+  "description": "8020 Home with six shortcuts, icons and reversible automatic setup",
+  "license": "Custom",
+  "maintainer": "Callback community build",
+  "depends": [
+    "droid-hal-version-f671",
+    "feature-commodore",
+    "dconf",
+    "libsailfishapp",
+    "systemd",
+    "util-linux",
+    "qml(Nemo.Configuration)",
+    "qml(Nemo.DBus)"
+  ],
+  "contents": [
+    {
+      "src": "callback-home",
+      "dst": "/usr/bin/callback-home",
+      "file_info": {
+        "mode": 493,
+        "owner": "root",
+        "group": "root"
+      }
+    },
+    {
+      "src": "home.awk",
+      "dst": "/usr/share/callback-home/home.awk",
+      "file_info": {
+        "mode": 420,
+        "owner": "root",
+        "group": "root"
+      }
+    },
+    {
+      "src": "callback-home.qml",
+      "dst": "/usr/share/callback-home/qml/callback-home.qml",
+      "file_info": {
+        "mode": 420,
+        "owner": "root",
+        "group": "root"
+      }
+    },
+    {
+      "src": "callback-home.desktop",
+      "dst": "/usr/share/applications/callback-home.desktop",
+      "file_info": {
+        "mode": 420,
+        "owner": "root",
+        "group": "root"
+      }
+    },
+    {
+      "src": "callback-home@.service",
+      "dst": "/usr/lib/systemd/user/callback-home@.service",
+      "file_info": {
+        "mode": 420,
+        "owner": "root",
+        "group": "root"
+      }
+    },
+    {
+      "src": "session",
+      "dst": "/usr/share/callback-home/session",
+      "file_info": {
+        "mode": 420,
+        "owner": "root",
+        "group": "root"
+      }
+    },
+    {
+      "src": "user-session",
+      "dst": "/usr/share/callback-home/user-session",
+      "file_info": {
+        "mode": 420,
+        "owner": "root",
+        "group": "root"
+      }
+    },
+    {
+      "src": "icon-86.png",
+      "dst": "/usr/share/icons/hicolor/86x86/apps/callback-home.png",
+      "file_info": {
+        "mode": 420,
+        "owner": "root",
+        "group": "root"
+      }
+    },
+    {
+      "src": "icon-108.png",
+      "dst": "/usr/share/icons/hicolor/108x108/apps/callback-home.png",
+      "file_info": {
+        "mode": 420,
+        "owner": "root",
+        "group": "root"
+      }
+    },
+    {
+      "src": "icon-128.png",
+      "dst": "/usr/share/icons/hicolor/128x128/apps/callback-home.png",
+      "file_info": {
+        "mode": 420,
+        "owner": "root",
+        "group": "root"
+      }
+    },
+    {
+      "src": "icon-172.png",
+      "dst": "/usr/share/icons/hicolor/172x172/apps/callback-home.png",
+      "file_info": {
+        "mode": 420,
+        "owner": "root",
+        "group": "root"
+      }
+    }
+  ],
+  "rpm": {
+    "buildhost": "community-build",
+    "compression": "gzip"
+  },
+  "scripts": {
+    "preinstall": "pre-install",
+    "postinstall": "post-install",
+    "preremove": "pre-remove"
+  }
+}

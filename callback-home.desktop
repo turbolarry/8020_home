@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=8020 Home
+Comment=Switch between the six-shortcut view and the original home screen
+Icon=callback-home
+Exec=sailfish-qml callback-home
+Categories=Settings;Utility;
+
+[X-Sailjail]
+Sandboxing=Disabled

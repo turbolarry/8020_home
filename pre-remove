@@ -1,0 +1,6 @@
+#!/bin/sh
+# Only final removal. The generated view remains readable even without a session.
+if [ "$1" = 0 ]; then
+    /bin/sh /usr/share/callback-home/session remove ||
+        echo "No active session to restore. The personal Home files are retained."
+fi

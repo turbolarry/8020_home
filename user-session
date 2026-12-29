@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+uid=$(id -u)
+test "$uid" -ge 100000
+export XDG_RUNTIME_DIR="/run/user/$uid"
+export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/dbus/user_bus_socket"
+case "$1" in
+    activate)
+        systemctl --user daemon-reload
+        systemctl --user is-active --quiet lipstick
+        exec systemctl --user start --no-block callback-home@auto.service;;
+    remove)
+        # Let an in-flight switch finish its confirmation or rollback first.
+        # Interrupting the EXIT trap can put the previous view back mid-removal.
+        for n in $(seq 1 23); do
+            systemctl --user show callback-home@auto.service callback-home@on.service \
+                -p ActiveState | grep -q '^ActiveState=activating$' || break
+            sleep 1
+        done
+        systemctl --user stop callback-home@on.service callback-home@auto.service callback-home@off.service || :
+        exec /usr/bin/callback-home off;;
+    *) exit 2;;
+esac

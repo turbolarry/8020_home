@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd /usr/share/feature-commodore/launcher
+sha256sum -c - <<'HASH'
+839b3e7d7e1eb0e3ec6d808af6c3a65ca7b7465ed16600ae3d3fd54e069f216c  CallbackLauncher.qml
+7f05f9009b033aedf6f0d92e4bcec446f0917d436bf107ba86c69e26cc011c62  HomeApplications.js
+HASH

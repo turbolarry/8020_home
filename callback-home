@@ -1,0 +1,69 @@
+#!/bin/sh
+# No root, no editing the built-in home screen, no preset apps.
+set -eu
+umask 077
+test "$(id -u)" != 0 || { echo "Run as the phone user."; exit 1; }
+stock=/usr/share/feature-commodore/launcher
+helper=/usr/share/callback-home
+dest="$HOME/.local/share/callback-home-v1"
+key=/desktop/sailfish/silica/home_view
+loaded=/desktop/feature-commodore/shortcuts/loaded
+current=$(dconf read "$key")
+original="'$stock/CallbackLauncher.qml'"
+mine="'$dest/Home.qml'"
+fail(){ echo "$1" >&2; exit 1; }
+check(){ test -f "$1" && test ! -L "$1" && test "$(sha256sum "$1" | cut -d' ' -f1)" = "$2" || fail "Unexpected $1. Leaving Home unchanged."; }
+case ${1:-check} in
+off)
+    if test "$current" = "$mine"; then dconf write "$key" "$original"; else echo "Packaged Home is not selected."; fi
+    exit 0;;
+check|on|auto) ;;
+*) fail 'Use callback-home on, off or check';;
+esac
+check "$stock/CallbackLauncher.qml" 839b3e7d7e1eb0e3ec6d808af6c3a65ca7b7465ed16600ae3d3fd54e069f216c
+check "$stock/HomeApplications.js" 7f05f9009b033aedf6f0d92e4bcec446f0917d436bf107ba86c69e26cc011c62
+test -d "$HOME/.local/share"
+work=$(mktemp -d "$HOME/.local/share/.home-test.XXXXXXXX")
+trap 'rm -f "$work/Home.qml" "$work/HomeApplications.js"; rmdir "$work"' EXIT
+awk -f "$helper/home.awk" "$stock/CallbackLauncher.qml" > "$work/Home.qml"
+sed 's/var maximum = 5/var maximum = 6/' "$stock/HomeApplications.js" > "$work/HomeApplications.js"
+validate(){
+    check "$1/Home.qml" 8e1c1f532b3c5231b73ec1156f5db37b5c1ecf07f360f0f4d80600cff85e10b1
+    check "$1/HomeApplications.js" a928ef7ebdb98a7446505fa287a4ea5a383cf5ab23fe16bb19ab75de67dc88ad
+}
+validate "$work"
+if test "${1:-check}" = check; then echo "Compatible. Both generated files verified."; exit 0; fi
+if test "$current" != "$original" && test "$current" != "$mine"; then
+    case "$current" in
+        "'$HOME/.local/share/8020-home/layout."*"/Home.qml'") path=${current#\'}; path=${path%\'}; validate "${path%/*}";;
+        *) fail 'A different launcher is selected. Choose the original Callback launcher first.';;
+    esac
+fi
+test ! -L "$dest" || fail 'Unexpected Home link.'
+if test -d "$dest"; then
+    validate "$dest"
+    rm -f "$work/Home.qml" "$work/HomeApplications.js"
+    rmdir "$work"
+    trap - EXIT
+else
+    test ! -e "$dest" || fail 'Unexpected Home path.'
+    mv "$work" "$dest"
+    trap - EXIT
+fi
+if test "$current" = "$mine"; then echo "Home is already selected."; exit 0; fi
+systemctl --user is-active lipstick >/dev/null
+dconf reset "$loaded"
+rollback(){ if test "$(dconf read "$key")" = "$mine"; then dconf write "$key" "$current"; fi; }
+trap 'rollback' EXIT
+trap 'exit 1' HUP INT TERM
+test "$(dconf read "$key")" = "$current" || fail 'Home changed during setup.'
+dconf write "$key" "$mine"
+echo "Go to Home now. Waiting for the shortcut list."
+for i in $(seq 1 20); do
+    sleep 1
+    test "$(dconf read "$key")" = "$mine" || fail "Home was changed."
+    case $(dconf read "$loaded") in
+        "'v1:"[1-6]"'") systemctl --user is-active lipstick >/dev/null; trap - EXIT; echo "Home ready. Use Config to add or rename apps."; exit 0;;
+    esac
+done
+fail "Home did not confirm. Restoring the previous view."
