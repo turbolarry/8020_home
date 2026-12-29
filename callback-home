@@ -5,17 +5,26 @@ umask 077
 test "$(id -u)" != 0 || { echo "Run as the phone user."; exit 1; }
 stock=/usr/share/feature-commodore/launcher
 helper=/usr/share/callback-home
-dest="$HOME/.local/share/callback-home-v1"
+dest="$HOME/.local/share/callback-home-v2"
 key=/desktop/sailfish/silica/home_view
 loaded=/desktop/feature-commodore/shortcuts/loaded
 current=$(dconf read "$key")
 original="'$stock/CallbackLauncher.qml'"
+prior="'$HOME/.local/share/callback-home-v1/Home.qml'"
 mine="'$dest/Home.qml'"
 fail(){ echo "$1" >&2; exit 1; }
 check(){ test -f "$1" && test ! -L "$1" && test "$(sha256sum "$1" | cut -d' ' -f1)" = "$2" || fail "Unexpected $1. Leaving Home unchanged."; }
 case ${1:-check} in
 off)
-    if test "$current" = "$mine"; then dconf write "$key" "$original"; else echo "Packaged Home is not selected."; fi
+    if test "$current" = "$mine" || test "$current" = "$prior"; then
+        file="$stock/CallbackLauncher.qml"
+        test -f "$file" && test -s "$file" && test -r "$file" && test ! -L "$file" ||
+            fail "Original Home is unavailable. Leaving Home unchanged."
+        test "$(dconf read "$key")" = "$current" || fail 'Home changed during restore.'
+        dconf write "$key" "$original"
+    else
+        echo "Packaged Home is not selected."
+    fi
     exit 0;;
 check|on|auto) ;;
 *) fail 'Use callback-home on, off or check';;
@@ -25,17 +34,22 @@ check "$stock/HomeApplications.js" 7f05f9009b033aedf6f0d92e4bcec446f0917d436bf10
 test -d "$HOME/.local/share"
 work=$(mktemp -d "$HOME/.local/share/.home-test.XXXXXXXX")
 trap 'rm -f "$work/Home.qml" "$work/HomeApplications.js"; rmdir "$work"' EXIT
-awk -f "$helper/home.awk" "$stock/CallbackLauncher.qml" > "$work/Home.qml"
-sed 's/var maximum = 5/var maximum = 6/' "$stock/HomeApplications.js" > "$work/HomeApplications.js"
-validate(){
+awk -v parts="$helper" -f "$helper/home.awk" "$stock/CallbackLauncher.qml" > "$work/Home.qml"
+cat "$stock/HomeApplications.js" > "$work/HomeApplications.js"
+validate_old(){
     check "$1/Home.qml" 8e1c1f532b3c5231b73ec1156f5db37b5c1ecf07f360f0f4d80600cff85e10b1
     check "$1/HomeApplications.js" a928ef7ebdb98a7446505fa287a4ea5a383cf5ab23fe16bb19ab75de67dc88ad
+}
+validate(){
+    check "$1/Home.qml" 69fdfa3f44b7db9fd0ae8ceeaa1a7abe949f4b6ec026bb9fbf1586245448778e
+    check "$1/HomeApplications.js" 7f05f9009b033aedf6f0d92e4bcec446f0917d436bf107ba86c69e26cc011c62
 }
 validate "$work"
 if test "${1:-check}" = check; then echo "Compatible. Both generated files verified."; exit 0; fi
 if test "$current" != "$original" && test "$current" != "$mine"; then
     case "$current" in
-        "'$HOME/.local/share/8020-home/layout."*"/Home.qml'") path=${current#\'}; path=${path%\'}; validate "${path%/*}";;
+        "$prior") validate_old "$HOME/.local/share/callback-home-v1";;
+        "'$HOME/.local/share/8020-home/layout."*"/Home.qml'") path=${current#\'}; path=${path%\'}; validate_old "${path%/*}";;
         *) fail 'A different launcher is selected. Choose the original Callback launcher first.';;
     esac
 fi
@@ -63,7 +77,7 @@ for i in $(seq 1 20); do
     sleep 1
     test "$(dconf read "$key")" = "$mine" || fail "Home was changed."
     case $(dconf read "$loaded") in
-        "'v1:"[1-6]"'") systemctl --user is-active lipstick >/dev/null; trap - EXIT; echo "Home ready. Use Config to add or rename apps."; exit 0;;
+        "'v2:"[1-9]*"'") systemctl --user is-active lipstick >/dev/null; trap - EXIT; echo "Home ready. Use Config to add or rename apps."; exit 0;;
     esac
 done
 fail "Home did not confirm. Restoring the previous view."

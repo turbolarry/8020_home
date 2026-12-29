@@ -2,10 +2,10 @@
   "name": "callback-home",
   "arch": "arm64",
   "platform": "linux",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "release": "1",
   "section": "User Interface",
-  "description": "8020 Home with six shortcuts, icons and reversible automatic setup",
+  "description": "8020 Home with scrollable shortcuts, drag to reorder and reversible setup",
   "license": "Custom",
   "maintainer": "Callback community build",
   "depends": [
@@ -112,6 +112,33 @@
     {
       "src": "icon-172.png",
       "dst": "/usr/share/icons/hicolor/172x172/apps/callback-home.png",
+      "file_info": {
+        "mode": 420,
+        "owner": "root",
+        "group": "root"
+      }
+    },
+    {
+      "src": "config.inc",
+      "dst": "/usr/share/callback-home/config.inc",
+      "file_info": {
+        "mode": 420,
+        "owner": "root",
+        "group": "root"
+      }
+    },
+    {
+      "src": "reorder.inc",
+      "dst": "/usr/share/callback-home/reorder.inc",
+      "file_info": {
+        "mode": 420,
+        "owner": "root",
+        "group": "root"
+      }
+    },
+    {
+      "src": "shortcuts.inc",
+      "dst": "/usr/share/callback-home/shortcuts.inc",
       "file_info": {
         "mode": 420,
         "owner": "root",

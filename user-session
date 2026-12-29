@@ -5,7 +5,11 @@ test "$uid" -ge 100000
 export XDG_RUNTIME_DIR="/run/user/$uid"
 export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/dbus/user_bus_socket"
 case "$1" in
-    activate)
+    activate|upgrade)
+        if [ "$1" = upgrade ]; then
+            current=$(dconf read /desktop/sailfish/silica/home_view)
+            [ "$current" = "'$HOME/.local/share/callback-home-v1/Home.qml'" ] || exit 0
+        fi
         systemctl --user daemon-reload
         systemctl --user is-active --quiet lipstick
         exec systemctl --user start --no-block callback-home@auto.service;;

@@ -17,13 +17,13 @@ ApplicationWindow {
         key: "/desktop/feature-commodore/shortcuts/loaded"
         defaultValue: ""
     }
-    readonly property bool enhanced: /\/callback-home-v1\/Home\.qml$/.test(view.value)
+    readonly property bool enhanced: /\/callback-home-v2\/Home\.qml$/.test(view.value)
     readonly property bool original: view.value === "/usr/share/feature-commodore/launcher/CallbackLauncher.qml"
-    readonly property bool legacy: /\/8020-home\/layout\.[a-zA-Z0-9]+\/Home\.qml$/.test(view.value)
+    readonly property bool legacy: /\/(8020-home\/layout\.[a-zA-Z0-9]+|callback-home-v1)\/Home\.qml$/.test(view.value)
     property bool waiting: false
     property bool requested: false
     property string errorMessage: ""
-    readonly property bool ready: enhanced && /^v1:[1-6]$/.test(loaded.value)
+    readonly property bool ready: enhanced && /^v2:[1-9][0-9]*$/.test(loaded.value)
     readonly property bool succeeded: requested ? ready : original
     onSucceededChanged: if (waiting && succeeded) waiting = false
 
@@ -89,8 +89,8 @@ ApplicationWindow {
                         wrapMode: Text.Wrap
                         font.pixelSize: Theme.fontSizeSmall
                         text: app.errorMessage || (app.waiting ? "Return to Home to see your shortcuts." :
-                              app.enhanced ? "On Home, choose Config to add a sixth app, rename a shortcut or change icons." :
-                              app.original || app.legacy ? "Keep your apps and add a sixth shortcut, icons and custom labels." :
+                              app.enhanced ? "Hold and drag a shortcut to move it. Swipe up for more. Choose Config to add or rename apps." :
+                              app.original || app.legacy ? "Keep your apps and add more shortcuts, icons and custom labels." :
                               "A different launcher is active. Your setup has been left alone.")
                     }
                     Button {

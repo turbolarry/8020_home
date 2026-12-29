@@ -5,7 +5,7 @@ set -eu
 PATH=/usr/sbin:/usr/bin:/sbin:/bin
 export PATH
 case ${1:-} in
-    activate|remove) ;;
+    activate|upgrade|remove) ;;
     *) exit 2;;
 esac
 sid=$(loginctl show-seat seat0 -p ActiveSession | sed -n 's/^ActiveSession=//p')
